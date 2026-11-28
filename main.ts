@@ -9,6 +9,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "He reviews my work at 2am with the words 'coba lagi'. I redo it. He reviews again. 'Coba lagi.' I have redone it nine times. It was perfect at two.";
 
+// The bounty gate is the whole game: one line, 1-200 UTF-8 characters.
+// Refuse to write anything that would fail it, rather than emit a bad entry.
+if (LINE.length < 1 || LINE.length > 200 || LINE.includes("\n")) {
+  throw new Error(`entry line must be 1-200 characters on a single line (got ${LINE.length})`);
+}
+
 // The grading sandbox provides a writable /output. Fall back to a local
 // ./output only when /output cannot be created (local verification).
 let outDir = "/output";
